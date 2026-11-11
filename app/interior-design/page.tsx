@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Interior Design | Vision Architecture | Ahmedabad, Gujarat',
     description: 'Bespoke interior design projects by Vision Architecture in Ahmedabad — luxury private residences, penthouses, and corporate workspaces.',
-    url: 'https://visionarchitecture.in/interior-design',
+    url: 'https://visionarchitecture.co.in/interior-design',
     siteName: 'Vision Architecture',
     locale: 'en_IN',
     type: 'website',

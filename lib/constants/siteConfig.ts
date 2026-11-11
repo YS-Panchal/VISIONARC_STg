@@ -1,11 +1,10 @@
 export const siteConfig = {
   name: 'Vision Architecture',
   description: 'Vision Architecture specializes in architecture, hospitality architecture, interior design, and renovation & planning.',
-  url: 'https://visionarchitecture.in',
+  url: 'https://visionarchitecture.co.in',
   email: 'info.visionarchitecture@gmail.com',
   phones: [
     '+91 96876 88373',
-    '+91 73592 19598',
   ],
   social: {
     linkedin: 'https://www.linkedin.com/company/vision-architecture-india',

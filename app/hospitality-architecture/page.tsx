@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Hospitality Architecture | Vision Architecture | Gujarat',
     description: 'Hospitality architecture portfolio by Vision Architecture — luxury resorts, banquets, theme restaurants, and 4-star hotels across Gujarat.',
-    url: 'https://visionarchitecture.in/hospitality-architecture',
+    url: 'https://visionarchitecture.co.in/hospitality-architecture',
     siteName: 'Vision Architecture',
     locale: 'en_IN',
     type: 'website',

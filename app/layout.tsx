@@ -10,7 +10,7 @@ import CustomCursor from '@/components/ui/CustomCursor';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://visionarchitecture.in'),
+  metadataBase: new URL('https://visionarchitecture.co.in'),
   title: 'Vision Architecture | Where Vision Meets Precision',
   description: 'Vision Architecture is a premier architectural and interior design firm in Ahmedabad, Gujarat — specializing in luxury residential, hospitality, commercial, and renovation projects.',
   keywords: [
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Vision Architecture | Where Vision Meets Precision',
     description: 'Premier architecture, hospitality architecture, interior design, and renovation firm in Ahmedabad, Gujarat. Over 2.2M+ sq. ft. designed.',
-    url: 'https://visionarchitecture.in',
+    url: 'https://visionarchitecture.co.in',
     siteName: 'Vision Architecture',
     locale: 'en_IN',
     type: 'website',

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Renovation & Planning | Vision Architecture | Ahmedabad, Gujarat',
     description: 'Renovation and planning portfolio by Vision Architecture in Ahmedabad — transforming existing villas, bungalows, and residences with contemporary design.',
-    url: 'https://visionarchitecture.in/renovation',
+    url: 'https://visionarchitecture.co.in/renovation',
     siteName: 'Vision Architecture',
     locale: 'en_IN',
     type: 'website',
