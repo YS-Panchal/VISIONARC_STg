@@ -77,7 +77,7 @@ export default function Speciality() {
           </div>
           <div className="space_large"></div>
           
-          <h1 
+          <h2 
             id="animated" 
             className="centered" 
             ref={headingRef}
@@ -93,7 +93,7 @@ export default function Speciality() {
             {"Design Disciplines".split('').map((char, index) => (
               char === ' ' ? ' ' : <span key={index} className="letter" style={{ display: 'inline-block' }}>{char}</span>
             ))}
-          </h1>
+          </h2>
           
           <div className="title_space"></div>
           

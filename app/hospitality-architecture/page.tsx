@@ -14,7 +14,59 @@ export const metadata: Metadata = {
     siteName: 'Vision Architecture',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: '/images/Projects/PROJECTS WEBP/Hospitality Architecture/SANTORINI RESORT BHARUCH/vision-architecture-santorini-luxury-resort-bharuch-gujarat-01.webp',
+        width: 1200,
+        height: 675,
+        alt: 'Hospitality Architecture by Vision Architecture — Santorini Resort Bharuch',
+      },
+    ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Hospitality Architecture | Vision Architecture | Gujarat',
+    description: 'Hospitality architecture portfolio by Vision Architecture — luxury resorts, banquets, theme restaurants, and 4-star hotels across Gujarat.',
+    images: ['/images/Projects/PROJECTS WEBP/Hospitality Architecture/SANTORINI RESORT BHARUCH/vision-architecture-santorini-luxury-resort-bharuch-gujarat-01.webp'],
+  },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://visionarchitecture.co.in',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Hospitality Architecture',
+          item: 'https://visionarchitecture.co.in/hospitality-architecture',
+        },
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: 'Hospitality Architectural Design Services',
+      serviceType: 'Hospitality Architecture & Resort Design',
+      provider: {
+        '@type': 'ArchitecturalFirm',
+        name: 'Vision Architecture',
+        url: 'https://visionarchitecture.co.in',
+      },
+      areaServed: {
+        '@type': 'State',
+        name: 'Gujarat',
+      },
+      description: 'Luxury resort planning, hotel architecture, grand banquet design, and theme restaurants across Gujarat by Vision Architecture.',
+    },
+  ],
 };
 
 const projects = [
@@ -112,18 +164,24 @@ const projects = [
 
 export default function HospitalityArchitecture() {
   return (
-    <SpecialityPage
-      heroTitle="Hospitality Architecture"
-      heroSubtitle="Creating memorable guest experiences through thoughtful planning, strong design identity, and refined spatial detailing."
-      heroBackground="/images/Projects/PROJECTS WEBP/Hospitality Architecture/SANTORINI RESORT BHARUCH/vision-architecture-santorini-luxury-resort-bharuch-gujarat-01.webp"
-      introHeading="Designing Iconic Hospitality Spaces"
-      introParagraphs={[
-        "Our hospitality projects focus on creating memorable guest experiences through thoughtful planning, strong design identity, and refined spatial detailing. From restaurants and cafés to lounges, hotels, and banquet spaces, we design environments that balance functionality, ambience, comfort, and commercial impact.",
-        "From Mediterranean resort destinations in Bharuch to grand elliptical banquets and luxury 4-star hotels in Ahmedabad, we craft spaces that leave lasting impressions."
-      ]}
-      projects={projects}
-      ctaHeading="Envision Your Hospitality Landmark?"
-      ctaText="From boutique cafes to grand resorts and hotels, we design hospitality spaces that endure and inspire."
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <SpecialityPage
+        heroTitle="Hospitality Architecture"
+        heroSubtitle="Creating memorable guest experiences through thoughtful planning, strong design identity, and refined spatial detailing."
+        heroBackground="/images/Projects/PROJECTS WEBP/Hospitality Architecture/SANTORINI RESORT BHARUCH/vision-architecture-santorini-luxury-resort-bharuch-gujarat-01.webp"
+        introHeading="Designing Iconic Hospitality Spaces"
+        introParagraphs={[
+          "Our hospitality projects focus on creating memorable guest experiences through thoughtful planning, strong design identity, and refined spatial detailing. From restaurants and cafés to lounges, hotels, and banquet spaces, we design environments that balance functionality, ambience, comfort, and commercial impact.",
+          "From Mediterranean resort destinations in Bharuch to grand elliptical banquets and luxury 4-star hotels in Ahmedabad, we craft spaces that leave lasting impressions."
+        ]}
+        projects={projects}
+        ctaHeading="Envision Your Hospitality Landmark?"
+        ctaText="From boutique cafes to grand resorts and hotels, we design hospitality spaces that endure and inspire."
+      />
+    </>
   );
 }

@@ -14,7 +14,59 @@ export const metadata: Metadata = {
     siteName: 'Vision Architecture',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: '/images/Projects/PROJECTS WEBP/Interior Design/MR DIPESH JHAVERI PRIVATE RESIDENCE/vision-architecture-dipesh-jhaveri-double-height-luxury-residence-ahmedabad-09.webp',
+        width: 1200,
+        height: 675,
+        alt: 'Interior Design Portfolio by Vision Architecture in Ahmedabad',
+      },
+    ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Interior Design | Vision Architecture | Ahmedabad, Gujarat',
+    description: 'Bespoke interior design projects by Vision Architecture in Ahmedabad — luxury private residences, penthouses, and corporate workspaces.',
+    images: ['/images/Projects/PROJECTS WEBP/Interior Design/MR DIPESH JHAVERI PRIVATE RESIDENCE/vision-architecture-dipesh-jhaveri-double-height-luxury-residence-ahmedabad-09.webp'],
+  },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://visionarchitecture.co.in',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Interior Design',
+          item: 'https://visionarchitecture.co.in/interior-design',
+        },
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: 'Interior Design & Architecture Services',
+      serviceType: 'Bespoke Luxury Interior Design',
+      provider: {
+        '@type': 'ArchitecturalFirm',
+        name: 'Vision Architecture',
+        url: 'https://visionarchitecture.co.in',
+      },
+      areaServed: {
+        '@type': 'City',
+        name: 'Ahmedabad',
+      },
+      description: 'Bespoke luxury interior design, residential penthouses, bungalows, and corporate offices by Vision Architecture in Ahmedabad, Gujarat.',
+    },
+  ],
 };
 
 const projects = [
@@ -161,18 +213,24 @@ const projects = [
 
 export default function InteriorDesign() {
   return (
-    <SpecialityPage
-      heroTitle="Interior Design"
-      heroSubtitle="Transforming spaces through curated palettes, refined detailing, and bespoke craftsmanship — balancing form, function, and emotion."
-      heroBackground="/images/Projects/PROJECTS WEBP/Interior Design/MR DIPESH JHAVERI PRIVATE RESIDENCE/vision-architecture-dipesh-jhaveri-double-height-luxury-residence-ahmedabad-17.webp"
-      introHeading="Elevated Interior Architecture"
-      introParagraphs={[
-        "Our interior design approach combines spatial flow, material warmth, and lighting design to create environments that feel luxury, personal, and enduring.",
-        "From expansive penthouses and bespoke family residences to high-end commercial headquarters across Ahmedabad, we design interiors that harmonize elegance with practical living."
-      ]}
-      projects={projects}
-      ctaHeading="Envision Your Interior Sanctuary?"
-      ctaText="From private residences to corporate headquarters, we design interiors that inspire every day."
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <SpecialityPage
+        heroTitle="Interior Design"
+        heroSubtitle="Transforming spaces through curated palettes, refined detailing, and bespoke craftsmanship — balancing form, function, and emotion."
+        heroBackground="/images/Projects/PROJECTS WEBP/Interior Design/MR DIPESH JHAVERI PRIVATE RESIDENCE/vision-architecture-dipesh-jhaveri-double-height-luxury-residence-ahmedabad-17.webp"
+        introHeading="Elevated Interior Architecture"
+        introParagraphs={[
+          "Our interior design approach combines spatial flow, material warmth, and lighting design to create environments that feel luxury, personal, and enduring.",
+          "From expansive penthouses and bespoke family residences to high-end commercial headquarters across Ahmedabad, we design interiors that harmonize elegance with practical living."
+        ]}
+        projects={projects}
+        ctaHeading="Envision Your Interior Sanctuary?"
+        ctaText="From private residences to corporate headquarters, we design interiors that inspire every day."
+      />
+    </>
   );
 }

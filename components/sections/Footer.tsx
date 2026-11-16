@@ -105,15 +105,15 @@ export default function Footer() {
       {/* Footer Policy Links */}
       <div style={{ minHeight: '1.7vw' }}></div>
       <div className="footer_links">
-        <a href="/privacy-policy" className="footer_link">
+        <Link href="/privacy-policy" className="footer_link">
           <h6 className="footer_link_text">Privacy Policy</h6>
-        </a>
-        <a href="/cookie-policy" className="footer_link">
+        </Link>
+        <Link href="/cookie-policy" className="footer_link">
           <h6 className="footer_link_text">Cookie Policy</h6>
-        </a>
-        <a href="/terms-and-conditions" className="footer_link">
+        </Link>
+        <Link href="/terms-and-conditions" className="footer_link">
           <h6 className="footer_link_text">Terms of Service</h6>
-        </a>
+        </Link>
       </div>
 
       {/* Copyright */}
@@ -131,7 +131,7 @@ export default function Footer() {
       <div className="cut-wrapper">
         <div className="footer-wrapper">
           <h5 className="footer-h5">We Are</h5>
-          <h1 className="footer-title">Vision Architecture</h1>
+          <p className="footer-title">Vision Architecture</p>
         </div>
       </div>
 

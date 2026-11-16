@@ -9,11 +9,48 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/terms-and-conditions',
   },
+  openGraph: {
+    title: 'Terms & Conditions | Vision Architecture',
+    description: 'Review the terms and conditions governing the use of the Vision Architecture website, portfolio content, and architectural enquiry services.',
+    url: 'https://visionarchitecture.co.in/terms-and-conditions',
+    siteName: 'Vision Architecture',
+    locale: 'en_IN',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Terms & Conditions | Vision Architecture',
+    description: 'Review the terms and conditions governing the use of the Vision Architecture website, portfolio content, and architectural enquiry services.',
+  },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://visionarchitecture.co.in',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Terms & Conditions',
+      item: 'https://visionarchitecture.co.in/terms-and-conditions',
+    },
+  ],
 };
 
 export default function TermsAndConditionsPage() {
   return (
-    <PolicyPageLayout
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <PolicyPageLayout
       activePolicy="terms"
       title="Terms & Conditions"
       description="Clear guidelines governing the use of our website, portfolio, and architectural consultation services."
@@ -283,5 +320,6 @@ export default function TermsAndConditionsPage() {
         </section>
       </div>
     </PolicyPageLayout>
+    </>
   );
 }

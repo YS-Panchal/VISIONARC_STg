@@ -487,6 +487,23 @@ export default function SpecialityPage({
               <p>+91 96876 88373</p>
             </div>
           </div>
+          <div className="sp-footer-nav" style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', flexWrap: 'wrap', padding: '1.25rem 5vw 0', fontSize: '0.78rem', opacity: 0.75 }}>
+            <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
+            <span>•</span>
+            <Link href="/architecture" style={{ color: 'inherit', textDecoration: 'none' }}>Architecture</Link>
+            <span>•</span>
+            <Link href="/hospitality-architecture" style={{ color: 'inherit', textDecoration: 'none' }}>Hospitality</Link>
+            <span>•</span>
+            <Link href="/interior-design" style={{ color: 'inherit', textDecoration: 'none' }}>Interior Design</Link>
+            <span>•</span>
+            <Link href="/renovation" style={{ color: 'inherit', textDecoration: 'none' }}>Renovation</Link>
+            <span>•</span>
+            <Link href="/privacy-policy" style={{ color: 'inherit', textDecoration: 'none' }}>Privacy Policy</Link>
+            <span>•</span>
+            <Link href="/cookie-policy" style={{ color: 'inherit', textDecoration: 'none' }}>Cookie Policy</Link>
+            <span>•</span>
+            <Link href="/terms-and-conditions" style={{ color: 'inherit', textDecoration: 'none' }}>Terms &amp; Conditions</Link>
+          </div>
           <DigitalCredit variant="speciality" />
         </footer>
 

@@ -14,7 +14,59 @@ export const metadata: Metadata = {
     siteName: 'Vision Architecture',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: '/images/Projects/PROJECTS WEBP/Renovation and Planning/MR SURESH CHAUHAN PRIVATE RESIDENCE/vision-architecture-suresh-chauhan-heritage-residence-renovation-ahmedabad-06.webp',
+        width: 1200,
+        height: 675,
+        alt: 'Renovation & Planning Portfolio by Vision Architecture in Ahmedabad',
+      },
+    ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Renovation & Planning | Vision Architecture | Ahmedabad, Gujarat',
+    description: 'Renovation and planning portfolio by Vision Architecture in Ahmedabad — transforming existing villas, bungalows, and residences with contemporary design.',
+    images: ['/images/Projects/PROJECTS WEBP/Renovation and Planning/MR SURESH CHAUHAN PRIVATE RESIDENCE/vision-architecture-suresh-chauhan-heritage-residence-renovation-ahmedabad-06.webp'],
+  },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://visionarchitecture.co.in',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Renovation & Planning',
+          item: 'https://visionarchitecture.co.in/renovation',
+        },
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: 'Architectural Renovation & Planning Services',
+      serviceType: 'Bespoke Architectural Renovation',
+      provider: {
+        '@type': 'ArchitecturalFirm',
+        name: 'Vision Architecture',
+        url: 'https://visionarchitecture.co.in',
+      },
+      areaServed: {
+        '@type': 'City',
+        name: 'Ahmedabad',
+      },
+      description: 'Transformative architectural renovation, heritage home remodelling, luxury villa revamps, and planning services by Vision Architecture in Ahmedabad, Gujarat.',
+    },
+  ],
 };
 
 const projects = [
@@ -129,18 +181,24 @@ const projects = [
 
 export default function Renovation() {
   return (
-    <SpecialityPage
-      heroTitle="Renovation & Planning"
-      heroSubtitle="Breathing new life into existing spaces through thoughtful restructuring, modern aesthetic upgrades, and functional optimization."
-      heroBackground="/images/Projects/PROJECTS WEBP/Renovation and Planning/MR SURESH CHAUHAN PRIVATE RESIDENCE/vision-architecture-suresh-chauhan-heritage-residence-renovation-ahmedabad-01.webp"
-      introHeading="Transformative Space Renewal"
-      introParagraphs={[
-        "Our renovation projects focus on honoring existing architectural character while seamlessly infusing modern layout efficiencies, enhanced natural light, and contemporary finishes.",
-        "From complete bungalow transformations to refined residential revamps, we reimagine spaces to meet changing lifestyle needs."
-      ]}
-      projects={projects}
-      ctaHeading="Ready to Transform Your Space?"
-      ctaText="Let us help you reimagine your existing property with visionary architectural renovation."
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <SpecialityPage
+        heroTitle="Renovation & Planning"
+        heroSubtitle="Breathing new life into existing spaces through thoughtful restructuring, modern aesthetic upgrades, and functional optimization."
+        heroBackground="/images/Projects/PROJECTS WEBP/Renovation and Planning/MR SURESH CHAUHAN PRIVATE RESIDENCE/vision-architecture-suresh-chauhan-heritage-residence-renovation-ahmedabad-01.webp"
+        introHeading="Transformative Space Renewal"
+        introParagraphs={[
+          "Our renovation projects focus on honoring existing architectural character while seamlessly infusing modern layout efficiencies, enhanced natural light, and contemporary finishes.",
+          "From complete bungalow transformations to refined residential revamps, we reimagine spaces to meet changing lifestyle needs."
+        ]}
+        projects={projects}
+        ctaHeading="Ready to Transform Your Space?"
+        ctaText="Let us help you reimagine your existing property with visionary architectural renovation."
+      />
+    </>
   );
 }

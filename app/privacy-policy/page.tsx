@@ -9,11 +9,48 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/privacy-policy',
   },
+  openGraph: {
+    title: 'Privacy Policy | Vision Architecture',
+    description: 'Learn how Vision Architecture collects, uses, and protects your information when you visit our website or get in touch.',
+    url: 'https://visionarchitecture.co.in/privacy-policy',
+    siteName: 'Vision Architecture',
+    locale: 'en_IN',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Privacy Policy | Vision Architecture',
+    description: 'Learn how Vision Architecture collects, uses, and protects your information when you visit our website or get in touch.',
+  },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://visionarchitecture.co.in',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Privacy Policy',
+      item: 'https://visionarchitecture.co.in/privacy-policy',
+    },
+  ],
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <PolicyPageLayout
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <PolicyPageLayout
       activePolicy="privacy"
       title="Privacy Policy"
       description="We value your privacy. This policy explains how we collect, use, and protect your information."
@@ -374,5 +411,6 @@ export default function PrivacyPolicyPage() {
         </section>
       </div>
     </PolicyPageLayout>
+    </>
   );
 }

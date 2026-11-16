@@ -9,11 +9,48 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/cookie-policy',
   },
+  openGraph: {
+    title: 'Cookie Policy | Vision Architecture',
+    description: 'Understand how Vision Architecture uses cookies and local browser storage to optimize site performance and preserve user preferences.',
+    url: 'https://visionarchitecture.co.in/cookie-policy',
+    siteName: 'Vision Architecture',
+    locale: 'en_IN',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Cookie Policy | Vision Architecture',
+    description: 'Understand how Vision Architecture uses cookies and local browser storage to optimize site performance and preserve user preferences.',
+  },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://visionarchitecture.co.in',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Cookie Policy',
+      item: 'https://visionarchitecture.co.in/cookie-policy',
+    },
+  ],
 };
 
 export default function CookiePolicyPage() {
   return (
-    <PolicyPageLayout
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <PolicyPageLayout
       activePolicy="cookie"
       title="Cookie Policy"
       description="Learn how we use cookies and related technologies to enhance your browsing experience."
@@ -311,5 +348,6 @@ export default function CookiePolicyPage() {
         </section>
       </div>
     </PolicyPageLayout>
+    </>
   );
 }
