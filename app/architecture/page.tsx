@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import SpecialityPage from '@/components/pages/SpecialityPage';
 
 export const metadata: Metadata = {
-  title: 'Architecture | Vision Architecture | Ahmedabad, Gujarat',
-  description: 'Explore architecture projects by Vision Architecture in Ahmedabad — luxury residential high-rises, private bungalows, exposed brick residences, and modern architectural design.',
+  title: 'Architecture Portfolio | Vision Architecture | Gujarat',
+  description: 'Architecture portfolio by Vision Architecture — luxury residential high-rises, private bungalows, exposed brick residences, and modern architectural design across Gujarat.',
   alternates: {
     canonical: '/architecture',
   },
   openGraph: {
-    title: 'Architecture | Vision Architecture | Ahmedabad, Gujarat',
-    description: 'Explore architecture projects by Vision Architecture in Ahmedabad — luxury residential high-rises, private bungalows, exposed brick residences, and modern architectural design.',
+    title: 'Architecture Portfolio | Vision Architecture | Gujarat',
+    description: 'Architecture portfolio by Vision Architecture — luxury residential high-rises, private bungalows, exposed brick residences, and modern architectural design across Gujarat.',
     url: 'https://visionarchitecture.co.in/architecture',
     siteName: 'Vision Architecture',
     locale: 'en_IN',
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Architecture | Vision Architecture | Ahmedabad, Gujarat',
-    description: 'Explore architecture projects by Vision Architecture in Ahmedabad — luxury residential high-rises, private bungalows, exposed brick residences, and modern architectural design.',
+    title: 'Architecture Portfolio | Vision Architecture | Gujarat',
+    description: 'Architecture portfolio by Vision Architecture — luxury residential high-rises, private bungalows, exposed brick residences, and modern architectural design across Gujarat.',
     images: ['/images/Projects/PROJECTS WEBP/Architecture/HIGH RISE RESIDENTIAL BUILDING/vision-architecture-karma-astron-high-rise-residential-ahmedabad-01.webp'],
   },
 };
