@@ -462,49 +462,69 @@ export default function SpecialityPage({
 
         {/* Footer */}
         <footer className="sp-footer">
-          <div className="sp-footer-top">
-            <div className="sp-footer-left">
-              <div className="sp-footer-logo">
-                <Image
-                  src="/images/VA LOGO 1.png"
-                  alt="Vision Architecture"
-                  width={220}
-                  height={55}
-                  style={{
-                    height: 'auto',
-                    width: 'auto',
-                    maxHeight: 'clamp(2.2rem, 3.6vw, 3.6rem)',
-                    objectFit: 'contain',
-                    display: 'block'
-                  }}
-                  priority
-                />
-              </div>
-              <p className="sp-footer-copyright">© 2022–{new Date().getFullYear()} Vision Architecture.</p>
+          {/* Row 1: Logo + Location */}
+          <div className="sp-footer-header">
+            <div className="sp-footer-logo">
+              <Image
+                src="/images/VA LOGO 1.png"
+                alt="Vision Architecture"
+                width={220}
+                height={55}
+                style={{
+                  height: 'auto',
+                  width: 'auto',
+                  maxHeight: 'clamp(2.4rem, 4vw, 4rem)',
+                  objectFit: 'contain',
+                  display: 'block'
+                }}
+                priority
+              />
             </div>
-            <div className="sp-footer-right">
-              <a href="mailto:info.visionarchitecture@gmail.com" className="sp-footer-contact-link">
-                info.visionarchitecture@gmail.com
-              </a>
-              <a href="tel:+919687688373" className="sp-footer-contact-link">
-                +91 96876 88373
-              </a>
+            <span className="sp-footer-location">AHMEDABAD, GUJARAT</span>
+          </div>
+
+          {/* Row 2: Three-column main section */}
+          <div className="sp-footer-main">
+            <div className="sp-footer-col-tagline">
+              <h3 className="sp-footer-tagline">Spaces that inspire. Design that endures.</h3>
+              <p className="sp-footer-services">
+                Architecture · Hospitality · Interior Design · Renovation
+              </p>
+            </div>
+
+            <div className="sp-footer-col-explore">
+              <span className="sp-footer-col-label">EXPLORE</span>
+              <nav className="sp-footer-col-links">
+                <Link href="/architecture" className="sp-footer-link">Architecture</Link>
+                <Link href="/hospitality-architecture" className="sp-footer-link">Hospitality</Link>
+                <Link href="/interior-design" className="sp-footer-link">Interior Design</Link>
+                <Link href="/renovation" className="sp-footer-link">Renovation</Link>
+              </nav>
+            </div>
+
+            <div className="sp-footer-col-contact">
+              <span className="sp-footer-col-label">GET IN TOUCH</span>
+              <div className="sp-footer-col-links">
+                <a href="mailto:info.visionarchitecture@gmail.com" className="sp-footer-link">info.visionarchitecture@gmail.com</a>
+                <a href="tel:+919687688373" className="sp-footer-link">+91 96876 88373</a>
+                <span className="sp-footer-link sp-footer-link-static">Ahmedabad, Gujarat</span>
+              </div>
             </div>
           </div>
 
-          <div className="sp-footer-divider" />
+          {/* Row 3: Copyright + Legal links */}
+          <div className="sp-footer-bottom">
+            <span className="sp-footer-copyright">© 2022–{new Date().getFullYear()} Vision Architecture</span>
+            <div className="sp-footer-legal">
+              <Link href="/privacy-policy" className="sp-footer-legal-link">Privacy</Link>
+              <span className="sp-footer-legal-sep">·</span>
+              <Link href="/cookie-policy" className="sp-footer-legal-link">Cookies</Link>
+              <span className="sp-footer-legal-sep">·</span>
+              <Link href="/terms-and-conditions" className="sp-footer-legal-link">Terms</Link>
+            </div>
+          </div>
 
-          <nav className="sp-footer-nav">
-            <Link href="/" className="sp-footer-nav-link">Home</Link>
-            <Link href="/architecture" className="sp-footer-nav-link">Architecture</Link>
-            <Link href="/hospitality-architecture" className="sp-footer-nav-link">Hospitality</Link>
-            <Link href="/interior-design" className="sp-footer-nav-link">Interior Design</Link>
-            <Link href="/renovation" className="sp-footer-nav-link">Renovation</Link>
-            <Link href="/privacy-policy" className="sp-footer-nav-link">Privacy Policy</Link>
-            <Link href="/cookie-policy" className="sp-footer-nav-link">Cookie Policy</Link>
-            <Link href="/terms-and-conditions" className="sp-footer-nav-link">Terms &amp; Conditions</Link>
-          </nav>
-
+          {/* Row 4: Digital Credit */}
           <DigitalCredit variant="speciality" />
         </footer>
 
@@ -1086,87 +1106,143 @@ export default function SpecialityPage({
           border-top: 1px solid rgba(47, 52, 64, 0.08);
         }
 
-        .sp-footer-top {
+        /* Row 1: Logo + Location */
+        .sp-footer-header {
           max-width: 1200px;
-          margin: 0 auto;
+          margin: 0 auto 2.5rem;
           display: flex;
           justify-content: space-between;
-          align-items: flex-start;
-          gap: 2rem;
-        }
-
-        .sp-footer-left {
-          display: flex;
-          flex-direction: column;
-          gap: 0.75rem;
+          align-items: center;
+          padding-bottom: 2rem;
+          border-bottom: 1px solid rgba(47, 52, 64, 0.08);
         }
 
         .sp-footer-logo {
           display: block;
         }
 
-        .sp-footer-copyright {
+        .sp-footer-location {
+          font-family: var(--font-telegrafico), 'Telegrafico', sans-serif;
           font-size: 0.82rem;
-          color: rgba(47, 52, 64, 0.5);
-          letter-spacing: 0.02em;
-          font-weight: 400;
-          margin: 0;
-          line-height: 1.5;
+          letter-spacing: 0.16em;
+          color: #2f3440;
+          text-transform: uppercase;
         }
 
-        .sp-footer-right {
+        /* Row 2: Three-column main */
+        .sp-footer-main {
+          max-width: 1200px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: 1.4fr 0.8fr 1fr;
+          gap: 3.5rem;
+          padding-bottom: 3rem;
+        }
+
+        .sp-footer-tagline {
+          font-family: 'Inter', sans-serif;
+          font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+          font-weight: 600;
+          color: #2f3440;
+          line-height: 1.28;
+          margin: 0 0 1.25rem;
+          letter-spacing: -0.015em;
+        }
+
+        .sp-footer-services {
+          font-size: 0.84rem;
+          color: rgba(47, 52, 64, 0.6);
+          letter-spacing: 0.01em;
+          line-height: 1.6;
+          margin: 0;
+        }
+
+        .sp-footer-col-label {
+          font-family: 'Inter', sans-serif;
+          font-size: 0.72rem;
+          letter-spacing: 0.12em;
+          font-weight: 600;
+          color: rgba(47, 52, 64, 0.45);
+          text-transform: uppercase;
+          display: block;
+          margin-bottom: 1rem;
+        }
+
+        .sp-footer-col-links {
           display: flex;
           flex-direction: column;
-          align-items: flex-end;
-          gap: 0.5rem;
+          gap: 0.65rem;
         }
 
-        .sp-footer-contact-link {
-          font-size: 0.88rem;
+        .sp-footer-link {
+          font-size: 0.92rem;
           color: #2f3440;
           text-decoration: none;
-          letter-spacing: 0.02em;
+          letter-spacing: 0.01em;
           line-height: 1.5;
           transition: color 0.25s ease;
-          font-weight: 400;
         }
 
-        .sp-footer-contact-link:hover {
+        .sp-footer-link:hover {
           color: #8B2635;
         }
 
-        .sp-footer-divider {
-          max-width: 1200px;
-          margin: 2rem auto 0;
-          height: 1px;
-          background: rgba(47, 52, 64, 0.08);
+        .sp-footer-link-static {
+          cursor: default;
         }
 
-        .sp-footer-nav {
+        .sp-footer-link-static:hover {
+          color: #2f3440;
+        }
+
+        /* Row 3: Copyright + Legal */
+        .sp-footer-bottom {
           max-width: 1200px;
           margin: 0 auto;
           display: flex;
-          justify-content: center;
+          justify-content: space-between;
           align-items: center;
-          gap: 0.5rem;
-          padding: 1.5rem 0 0;
-          flex-wrap: wrap;
+          padding-top: 1.5rem;
+          padding-bottom: 1rem;
+          border-top: 1px solid rgba(47, 52, 64, 0.08);
         }
 
-        .sp-footer-nav-link {
-          font-family: var(--font-telegrafico), 'Telegrafico', sans-serif;
-          font-size: 0.72rem;
-          text-transform: uppercase;
-          letter-spacing: 0.16em;
+        .sp-footer-copyright {
+          font-size: 0.82rem;
+          color: rgba(47, 52, 64, 0.55);
+          letter-spacing: 0.02em;
+          margin: 0;
+        }
+
+        .sp-footer-legal {
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+        }
+
+        .sp-footer-legal-link {
+          font-size: 0.82rem;
           color: rgba(47, 52, 64, 0.55);
           text-decoration: none;
-          padding: 0.3rem 0.6rem;
+          letter-spacing: 0.02em;
           transition: color 0.25s ease;
-          white-space: nowrap;
         }
 
-        .sp-footer-nav-link:hover {
+        .sp-footer-legal-link:hover {
           color: #2f3440;
+        }
+
+        .sp-footer-legal-sep {
+          font-size: 0.75rem;
+          color: rgba(47, 52, 64, 0.35);
+        }
+
+        /* Row 4: Divider */
+        .sp-footer-divider {
+          max-width: 1200px;
+          margin: 0 auto;
+          height: 1px;
+          background: rgba(47, 52, 64, 0.08);
         }
 
         .sp-footer p {
@@ -1647,25 +1723,29 @@ export default function SpecialityPage({
             grid-template-columns: 1fr;
             padding: 0 2rem 3rem;
           }
-          .sp-footer-top {
+          .sp-footer-header {
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 1.5rem;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
           }
-          .sp-footer-left {
+          .sp-footer-main {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            text-align: center;
+            padding-bottom: 2rem;
+          }
+          .sp-footer-col-tagline {
+            order: -1;
+          }
+          .sp-footer-col-links {
             align-items: center;
           }
-          .sp-footer-right {
-            align-items: center;
-          }
-          .sp-footer-nav {
-            gap: 0.25rem;
-            padding: 1.25rem 0 0;
-          }
-          .sp-footer-nav-link {
-            font-size: 0.68rem;
-            padding: 0.25rem 0.4rem;
+          .sp-footer-bottom {
+            flex-direction: column;
+            gap: 0.75rem;
+            text-align: center;
           }
 
           /* Page nav arrows: smaller on mobile */

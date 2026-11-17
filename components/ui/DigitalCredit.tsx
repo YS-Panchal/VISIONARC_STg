@@ -48,10 +48,13 @@ export default function DigitalCredit({ variant = 'homepage' }: DigitalCreditPro
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 1rem;
+            gap: 1.25rem;
             transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             position: absolute;
             inset: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
             pointer-events: auto;
           }
           .dc-sp-default.dc-sp-hidden {
@@ -74,10 +77,10 @@ export default function DigitalCredit({ variant = 'homepage' }: DigitalCreditPro
           }
           .dc-sp-line {
             display: block;
-            width: clamp(1.9rem, 3.8vw, 3.8rem);
+            flex: 1;
+            max-width: 480px;
             height: 1px;
-            background: rgba(47, 52, 64, 0.18);
-            flex-shrink: 0;
+            background: rgba(47, 52, 64, 0.12);
           }
           .dc-sp-expanded {
             display: flex;
