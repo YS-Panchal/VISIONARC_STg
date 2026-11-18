@@ -39,7 +39,7 @@ export default function DigitalCredit({ variant = 'homepage' }: DigitalCreditPro
             align-items: center;
             justify-content: center;
             height: clamp(3rem, 3.8vw, 3.8rem);
-            margin: 0.5rem 0;
+            margin: 0;
             cursor: default;
             position: relative;
             width: 100%;
@@ -48,12 +48,10 @@ export default function DigitalCredit({ variant = 'homepage' }: DigitalCreditPro
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 1.25rem;
+            gap: 1rem;
             transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             position: absolute;
             inset: 0;
-            max-width: 1200px;
-            margin: 0 auto;
             width: 100%;
             pointer-events: auto;
           }

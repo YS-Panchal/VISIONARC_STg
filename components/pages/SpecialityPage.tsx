@@ -462,33 +462,28 @@ export default function SpecialityPage({
 
         {/* Footer */}
         <footer className="sp-footer">
-          {/* Row 1: Logo + Location */}
-          <div className="sp-footer-header">
-            <div className="sp-footer-logo">
-              <Image
-                src="/images/VA LOGO 1.png"
-                alt="Vision Architecture"
-                width={220}
-                height={55}
-                style={{
-                  height: 'auto',
-                  width: 'auto',
-                  maxHeight: 'clamp(2.4rem, 4vw, 4rem)',
-                  objectFit: 'contain',
-                  display: 'block'
-                }}
-                priority
-              />
-            </div>
-            <span className="sp-footer-location">AHMEDABAD, GUJARAT</span>
-          </div>
-
-          {/* Row 2: Three-column main section */}
+          {/* Top: Three-column main section */}
           <div className="sp-footer-main">
-            <div className="sp-footer-col-tagline">
-              <h3 className="sp-footer-tagline">Spaces that inspire. Design that endures.</h3>
-              <p className="sp-footer-services">
-                Architecture · Hospitality · Interior Design · Renovation
+            <div className="sp-footer-col-brand">
+              <div className="sp-footer-logo">
+                <Image
+                  src="/images/VA LOGO 1.png"
+                  alt="Vision Architecture"
+                  width={220}
+                  height={55}
+                  style={{
+                    height: 'auto',
+                    width: 'auto',
+                    maxHeight: 'clamp(2.8rem, 4.5vw, 4.5rem)',
+                    objectFit: 'contain',
+                    display: 'block'
+                  }}
+                  priority
+                />
+              </div>
+              <h3 className="sp-footer-tagline">Where Vision Meets Precision</h3>
+              <p className="sp-footer-description">
+                Vision Architecture is a premier architectural and interior design firm in Ahmedabad, Gujarat — specializing in luxury residential, hospitality, commercial, and renovation projects.
               </p>
             </div>
 
@@ -507,25 +502,28 @@ export default function SpecialityPage({
               <div className="sp-footer-col-links">
                 <a href="mailto:info.visionarchitecture@gmail.com" className="sp-footer-link">info.visionarchitecture@gmail.com</a>
                 <a href="tel:+919687688373" className="sp-footer-link">+91 96876 88373</a>
-                <span className="sp-footer-link sp-footer-link-static">Ahmedabad, Gujarat</span>
+                <span className="sp-footer-link sp-footer-link-static sp-footer-address">1121-1122 Iconic Shyamal, Opp. Shyamal Cross Road, Satellite, Ahmedabad, Gujarat 380015</span>
               </div>
             </div>
           </div>
 
-          {/* Row 3: Copyright + Legal links */}
+          {/* Horizontal divider */}
+          <div className="sp-footer-divider" />
+
+          {/* Bottom: Copyright | Digital Credit | Policy links */}
           <div className="sp-footer-bottom">
-            <span className="sp-footer-copyright">© 2022–{new Date().getFullYear()} Vision Architecture</span>
+            <span className="sp-footer-copyright">© 2022–{new Date().getFullYear()} Vision Architecture. All Rights Reserved.</span>
+            <div className="sp-footer-credit-cell">
+              <DigitalCredit variant="speciality" />
+            </div>
             <div className="sp-footer-legal">
-              <Link href="/privacy-policy" className="sp-footer-legal-link">Privacy</Link>
+              <Link href="/privacy-policy" className="sp-footer-legal-link">Privacy Policy</Link>
               <span className="sp-footer-legal-sep">·</span>
-              <Link href="/cookie-policy" className="sp-footer-legal-link">Cookies</Link>
+              <Link href="/cookie-policy" className="sp-footer-legal-link">Cookie Policy</Link>
               <span className="sp-footer-legal-sep">·</span>
-              <Link href="/terms-and-conditions" className="sp-footer-legal-link">Terms</Link>
+              <Link href="/terms-and-conditions" className="sp-footer-legal-link">Terms & Conditions</Link>
             </div>
           </div>
-
-          {/* Row 4: Digital Credit */}
-          <DigitalCredit variant="speciality" />
         </footer>
 
         {/* ===== SERVICE PAGE NAVIGATION ARROWS ===== */}
@@ -1106,30 +1104,7 @@ export default function SpecialityPage({
           border-top: 1px solid rgba(47, 52, 64, 0.08);
         }
 
-        /* Row 1: Logo + Location */
-        .sp-footer-header {
-          max-width: 1200px;
-          margin: 0 auto 2.5rem;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding-bottom: 2rem;
-          border-bottom: 1px solid rgba(47, 52, 64, 0.08);
-        }
-
-        .sp-footer-logo {
-          display: block;
-        }
-
-        .sp-footer-location {
-          font-family: var(--font-telegrafico), 'Telegrafico', sans-serif;
-          font-size: 0.82rem;
-          letter-spacing: 0.16em;
-          color: #2f3440;
-          text-transform: uppercase;
-        }
-
-        /* Row 2: Three-column main */
+        /* Three-column main section */
         .sp-footer-main {
           max-width: 1200px;
           margin: 0 auto;
@@ -1139,29 +1114,42 @@ export default function SpecialityPage({
           padding-bottom: 3rem;
         }
 
-        .sp-footer-tagline {
-          font-family: 'Inter', sans-serif;
-          font-size: clamp(1.4rem, 2.2vw, 1.85rem);
-          font-weight: 600;
-          color: #2f3440;
-          line-height: 1.28;
-          margin: 0 0 1.25rem;
-          letter-spacing: -0.015em;
+        .sp-footer-col-brand {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
         }
 
-        .sp-footer-services {
-          font-size: 0.84rem;
+        .sp-footer-logo {
+          display: block;
+          margin-bottom: 1.25rem;
+        }
+
+        .sp-footer-tagline {
+          font-family: var(--font-telegrafico), 'Telegrafico', sans-serif;
+          font-size: clamp(1rem, 1.4vw, 1.3rem);
+          font-weight: 400;
+          color: #2f3440;
+          line-height: 1.35;
+          margin: 0 0 0.85rem;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+        }
+
+        .sp-footer-description {
+          font-family: var(--font-telegrafico), 'Telegrafico', sans-serif;
+          font-size: clamp(0.78rem, 0.9vw, 0.88rem);
           color: rgba(47, 52, 64, 0.6);
-          letter-spacing: 0.01em;
-          line-height: 1.6;
+          line-height: 1.65;
           margin: 0;
+          letter-spacing: 0.02em;
         }
 
         .sp-footer-col-label {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-telegrafico), 'Telegrafico', sans-serif;
           font-size: 0.72rem;
-          letter-spacing: 0.12em;
-          font-weight: 600;
+          letter-spacing: 0.14em;
+          font-weight: 400;
           color: rgba(47, 52, 64, 0.45);
           text-transform: uppercase;
           display: block;
@@ -1175,10 +1163,11 @@ export default function SpecialityPage({
         }
 
         .sp-footer-link {
-          font-size: 0.92rem;
+          font-family: var(--font-telegrafico), 'Telegrafico', sans-serif;
+          font-size: 0.88rem;
           color: #2f3440;
           text-decoration: none;
-          letter-spacing: 0.01em;
+          letter-spacing: 0.03em;
           line-height: 1.5;
           transition: color 0.25s ease;
         }
@@ -1195,7 +1184,22 @@ export default function SpecialityPage({
           color: #2f3440;
         }
 
-        /* Row 3: Copyright + Legal */
+        .sp-footer-address {
+          font-size: 0.82rem;
+          color: rgba(47, 52, 64, 0.65);
+          line-height: 1.6;
+          max-width: 260px;
+        }
+
+        /* Divider */
+        .sp-footer-divider {
+          max-width: 1200px;
+          margin: 0 auto;
+          height: 1px;
+          background: rgba(47, 52, 64, 0.08);
+        }
+
+        /* Bottom: 3-part row — NO vertical separators */
         .sp-footer-bottom {
           max-width: 1200px;
           margin: 0 auto;
@@ -1203,28 +1207,39 @@ export default function SpecialityPage({
           justify-content: space-between;
           align-items: center;
           padding-top: 1.5rem;
-          padding-bottom: 1rem;
-          border-top: 1px solid rgba(47, 52, 64, 0.08);
+          padding-bottom: 0.5rem;
         }
 
         .sp-footer-copyright {
-          font-size: 0.82rem;
-          color: rgba(47, 52, 64, 0.55);
-          letter-spacing: 0.02em;
+          font-family: var(--font-telegrafico), 'Telegrafico', sans-serif;
+          font-size: 0.78rem;
+          color: rgba(47, 52, 64, 0.5);
+          letter-spacing: 0.03em;
           margin: 0;
+          flex-shrink: 0;
+        }
+
+        .sp-footer-credit-cell {
+          flex: 1;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-width: 0;
         }
 
         .sp-footer-legal {
           display: flex;
           align-items: center;
-          gap: 0.6rem;
+          gap: 0.5rem;
+          flex-shrink: 0;
         }
 
         .sp-footer-legal-link {
-          font-size: 0.82rem;
-          color: rgba(47, 52, 64, 0.55);
+          font-family: var(--font-telegrafico), 'Telegrafico', sans-serif;
+          font-size: 0.78rem;
+          color: rgba(47, 52, 64, 0.5);
           text-decoration: none;
-          letter-spacing: 0.02em;
+          letter-spacing: 0.03em;
           transition: color 0.25s ease;
         }
 
@@ -1233,26 +1248,8 @@ export default function SpecialityPage({
         }
 
         .sp-footer-legal-sep {
-          font-size: 0.75rem;
-          color: rgba(47, 52, 64, 0.35);
-        }
-
-        /* Row 4: Divider */
-        .sp-footer-divider {
-          max-width: 1200px;
-          margin: 0 auto;
-          height: 1px;
-          background: rgba(47, 52, 64, 0.08);
-        }
-
-        .sp-footer p {
-          font-size: clamp(0.95rem, 1.25vw, 1.35rem);
-          color: #2f3440d9;
-          margin-top: 0.6rem;
-          line-height: 1.6;
-          font-family: 'Satoshi', sans-serif;
-          font-weight: 300;
-          letter-spacing: 0.03em;
+          font-size: 0.72rem;
+          color: rgba(47, 52, 64, 0.3);
         }
 
         /* ===== SERVICE PAGE NAV ARROWS ===== */
@@ -1723,29 +1720,29 @@ export default function SpecialityPage({
             grid-template-columns: 1fr;
             padding: 0 2rem 3rem;
           }
-          .sp-footer-header {
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 0.75rem;
-            margin-bottom: 2rem;
-          }
           .sp-footer-main {
             grid-template-columns: 1fr;
             gap: 2rem;
             text-align: center;
             padding-bottom: 2rem;
           }
-          .sp-footer-col-tagline {
-            order: -1;
+          .sp-footer-col-brand {
+            align-items: center;
           }
           .sp-footer-col-links {
             align-items: center;
           }
+          .sp-footer-address {
+            max-width: none;
+          }
           .sp-footer-bottom {
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 1rem;
             text-align: center;
+            padding-bottom: 1rem;
+          }
+          .sp-footer-credit-cell {
+            width: 100%;
           }
 
           /* Page nav arrows: smaller on mobile */
