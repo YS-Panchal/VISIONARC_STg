@@ -97,9 +97,15 @@ export default function RootLayout({
       className={`${bankGothic.variable} ${telegrafico.variable}`}
     >
       <head>
-        {/* Google Tag Manager / Google Analytics */}
+        {/* Google Tag Manager Containers / Google Analytics */}
         <Script
+          id="gtm-tdsr88r5"
           src="https://www.googletagmanager.com/gtm.js?id=GTM-TDSR88R5"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="gtm-5f5nd9f4"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5F5ND9F4"
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
