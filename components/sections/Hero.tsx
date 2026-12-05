@@ -195,7 +195,7 @@ function PanelImageSlideshow({
         alt={`Vision Architecture — ${panelId}`}
         fill
         unoptimized
-        sizes="(max-width: 900px) 0vw, (max-width: 1280px) 25vw, 20vw"
+        sizes="(max-width: 900px) 46vw, (max-width: 1280px) 25vw, 20vw"
         quality={90}
         priority={currentIdx === 0}
         className={`hero-panel-img hero-panel-img-${panelId} ${isTransitioning ? 'hero-img-exiting' : 'hero-img-active'}`}
@@ -206,7 +206,7 @@ function PanelImageSlideshow({
           alt={`Vision Architecture — ${panelId}`}
           fill
           unoptimized
-          sizes="(max-width: 900px) 0vw, (max-width: 1280px) 25vw, 20vw"
+          sizes="(max-width: 900px) 46vw, (max-width: 1280px) 25vw, 20vw"
           quality={90}
           className={`hero-panel-img hero-panel-img-${panelId} hero-img-entering`}
         />
@@ -461,6 +461,23 @@ export default function Hero() {
             style={{ width: 'clamp(130px, 12vw, 175px)', height: 'auto' }}
           />
         </div>
+
+        {/* ===== MOBILE HEADER HAMBURGER (visible on mobile <= 900px only) ===== */}
+        <button
+          type="button"
+          className={`hero-mobile-header-hamburger ${isMobileMenuOpen ? 'open' : ''}`}
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMobileMenuOpen}
+          style={{
+            opacity: 0,
+            animation: `heroFadeIn 0.6s ease-out ${baseDelay + 0.6}s forwards`,
+          }}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
         {/* ===== FLOATING PILL NAVIGATION — hidden in hero, appears on scroll ===== */}
         <nav
@@ -1269,6 +1286,9 @@ export default function Hero() {
           }
 
           /* ===== HAMBURGER — hidden on desktop ===== */
+          .hero-mobile-header-hamburger {
+            display: none;
+          }
           .hero-mobile-hamburger {
             display: none;
             flex-direction: column;
@@ -1404,75 +1424,206 @@ export default function Hero() {
             #hero {
               height: auto !important;
               min-height: 0 !important;
+              overflow: hidden !important;
+            }
+            .hero-logo-container {
+              top: max(1.1rem, env(safe-area-inset-top, 1.1rem)) !important;
+              left: 5% !important;
+              z-index: 15;
+            }
+            .hero-logo-container img {
+              width: clamp(118px, 31vw, 150px) !important;
+            }
+            .hero-mobile-header-hamburger {
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              position: absolute;
+              top: max(1.35rem, calc(env(safe-area-inset-top, 1.1rem) + 0.28rem));
+              right: 5%;
+              width: 24px;
+              height: 16px;
+              background: transparent;
+              border: none;
+              cursor: pointer;
+              padding: 0;
+              z-index: 105;
+            }
+            .hero-mobile-header-hamburger.open {
+              position: fixed;
+            }
+            .hero-mobile-header-hamburger span {
+              width: 100%;
+              height: 2px;
+              background-color: #2f3440;
+              border-radius: 1px;
+              transition: all 0.3s ease;
+              transform-origin: left center;
+            }
+            .hero-mobile-header-hamburger.open span:nth-child(1) {
+              transform: rotate(45deg);
+              width: 108%;
+            }
+            .hero-mobile-header-hamburger.open span:nth-child(2) {
+              opacity: 0;
+            }
+            .hero-mobile-header-hamburger.open span:nth-child(3) {
+              transform: rotate(-45deg);
+              width: 108%;
             }
             .hero-split-container {
               flex-direction: column;
-              padding-top: clamp(4.5rem, 12vw, 5.5rem);
-              padding-bottom: 0.25rem;
+              align-items: stretch;
+              padding-top: max(4rem, calc(env(safe-area-inset-top, 1rem) + 3.1rem));
+              padding-bottom: 0;
             }
             .hero-left-col {
               width: 100%;
-              padding: 1.25rem 0 0.5rem;
+              padding: 0.35rem 0 0.9rem;
             }
             .hero-left-inner {
               padding: 0 5%;
               max-width: 100%;
               margin: 0;
             }
-            /* HIDE FOUR PANELS ON MOBILE */
-            .hero-right-col {
-              display: none !important;
+            .hero-eyebrow {
+              margin-bottom: 0.5rem;
+            }
+            .hero-eyebrow-text {
+              font-size: clamp(0.62rem, 2.55vw, 0.78rem);
+              letter-spacing: 0.16em;
             }
             .hero-headline {
-              font-size: clamp(2rem, 8.5vw, 3rem);
-              margin-bottom: 1rem;
+              font-size: clamp(1.68rem, 7.6vw, 2.75rem);
+              line-height: 1.08;
+              margin-bottom: 0.65rem;
             }
             .hero-paragraph {
-              font-size: 0.92rem;
-              line-height: 1.65;
+              font-size: clamp(0.8rem, 3.3vw, 0.94rem);
+              line-height: 1.5;
               max-width: 100%;
-              margin-bottom: 1.5rem;
+              margin-bottom: 1rem;
             }
             .hero-ctas {
-              margin-bottom: 1.5rem;
+              margin-bottom: 0;
               flex-direction: row;
               flex-wrap: nowrap;
-              gap: 0.5rem;
+              gap: 0.6rem;
               width: 100%;
             }
             .hero-cta-primary,
             .hero-cta-secondary {
               flex: 1 1 0;
+              min-width: 0;
               justify-content: center;
-              font-size: clamp(0.68rem, 2.6vw, 0.82rem);
-              padding: 0.75rem 0.4rem;
+              font-size: clamp(0.55rem, 2.4vw, 0.78rem);
+              letter-spacing: 0.08em;
+              padding: 0.72rem 0.35rem;
+              gap: 0.32rem;
+              white-space: nowrap;
+              border-radius: 4px;
+            }
+            .hero-cta-primary .hero-cta-arrow,
+            .hero-cta-secondary .hero-cta-arrow {
+              width: 12px;
+              height: 12px;
+              flex-shrink: 0;
+            }
+
+            /* MOBILE 2x2 STAGGERED SPECIALTY CARDS */
+            .hero-right-col {
+              display: block !important;
+              width: 100%;
+              height: auto;
+              padding: 0.35rem 5% 0.95rem;
+              margin: 0;
+            }
+            .hero-panels-composition {
+              display: grid;
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              column-gap: clamp(0.65rem, 2.5vw, 1rem);
+              row-gap: clamp(0.65rem, 2.5vw, 1rem);
+              width: 100%;
+              height: auto;
+              padding-bottom: clamp(12px, 3.5vw, 18px);
+              align-items: stretch;
+            }
+            .hero-specialty-panel {
+              flex: unset;
+              width: 100%;
+              height: auto;
+              aspect-ratio: 1.08 / 1;
+              border-radius: 12px;
+              animation: none !important;
+              box-shadow: 0 10px 26px rgba(29, 32, 37, 0.12);
+              -webkit-tap-highlight-color: transparent;
+            }
+            .hero-specialty-panel:nth-child(even) {
+              transform: translateY(clamp(12px, 3.5vw, 18px));
+            }
+            .hero-specialty-panel.hovered {
+              flex: unset;
+              z-index: 2;
+              box-shadow: 0 12px 28px rgba(29, 32, 37, 0.16);
+            }
+            .hero-specialty-panel.dimmed {
+              filter: none;
+              opacity: 1;
+            }
+            .hero-panel-img-container {
+              transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            .hero-specialty-panel:active .hero-panel-img-container {
+              transform: scale(1.04);
+            }
+            .hero-panel-img-hospitality {
+              object-position: center center;
+            }
+            .hero-panel-overlay {
+              background: linear-gradient(
+                to top,
+                rgba(18, 20, 24, 0.88) 0%,
+                rgba(18, 20, 24, 0.32) 45%,
+                rgba(18, 20, 24, 0.04) 78%
+              );
+            }
+            .hero-panel-footer {
+              padding: clamp(0.65rem, 2.5vw, 1rem) clamp(0.75rem, 3vw, 1.1rem);
+            }
+            .hero-panel-title {
+              font-size: clamp(0.64rem, 2.8vw, 0.92rem);
+              letter-spacing: 0.09em;
+              line-height: 1.2;
               white-space: nowrap;
             }
+            .hero-panel-explore {
+              display: none;
+            }
+
+            /* MOBILE STATS STRIP */
             .hero-stats-bar {
-              margin-top: 0.5rem;
-              padding: 0.9rem 2%;
+              margin-top: 0.25rem;
+              padding: 0.9rem 3%;
               background-color: #FAFAF8;
-              border-top: 1px solid rgba(47, 52, 64, 0.12);
+              border-top: 1px solid rgba(47, 52, 64, 0.1);
               border-bottom: 1px solid rgba(47, 52, 64, 0.08);
             }
             .hero-stats-inner {
-              display: flex;
-              flex-direction: row;
-              flex-wrap: nowrap;
+              display: grid;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
               gap: 0;
-              justify-content: space-between;
-              align-items: stretch;
               width: 100%;
               max-width: 100%;
+              align-items: stretch;
             }
             .hero-stat-item {
-              flex: 1 1 0;
+              flex: unset;
               min-width: 0 !important;
-              padding: 0.2rem 0.25rem;
+              padding: 0.15rem 0.3rem;
               text-align: center;
               display: flex;
               flex-direction: column;
-              justify-content: center;
+              justify-content: flex-start;
               align-items: center;
               position: relative;
             }
@@ -1481,52 +1632,67 @@ export default function Hero() {
               content: '';
               position: absolute;
               right: 0;
-              top: 15%;
-              height: 70%;
+              top: 12%;
+              height: 76%;
               width: 1px;
-              background: rgba(47, 52, 64, 0.12);
+              background: rgba(47, 52, 64, 0.14);
             }
             .hero-va-stat-number {
-              font-size: clamp(1.1rem, 4.3vw, 1.45rem) !important;
-              line-height: 1.1;
+              font-family: var(--font-bank-gothic), 'Bank Gothic', sans-serif !important;
+              font-size: clamp(1.15rem, 4.5vw, 1.55rem) !important;
+              line-height: 1.08;
+              font-weight: 400;
+              letter-spacing: -0.02em;
               display: flex;
               flex-direction: row;
               flex-wrap: wrap;
               justify-content: center;
               align-items: baseline;
-              gap: 1px;
+              column-gap: 3px;
+              row-gap: 2px;
               white-space: normal !important;
+            }
+            .hero-va-stat-number[data-float="true"] .hero-va-stat-num-val {
+              flex-basis: 100%;
+              text-align: center;
             }
             .hero-va-stat-num-val {
               font-family: inherit;
               font-size: inherit;
-              font-weight: 700;
+              font-weight: inherit;
             }
             .hero-va-stat-unit {
               font-family: inherit;
-              font-size: clamp(0.48rem, 1.8vw, 0.62rem) !important;
+              font-size: clamp(0.48rem, 1.85vw, 0.65rem) !important;
               color: #2f3440;
               letter-spacing: -0.01em;
-              margin-left: 2px;
+              font-weight: inherit;
+              margin-left: 0;
             }
             .hero-va-stat-suffix {
               font-family: inherit;
-              font-size: clamp(0.44rem, 1.6vw, 0.56rem) !important;
+              font-size: clamp(0.45rem, 1.75vw, 0.6rem) !important;
               color: #8B2635;
-              margin-left: 1px;
+              font-weight: inherit;
+              margin-left: 0;
+            }
+            .hero-va-stat-number[data-float="false"] .hero-va-stat-suffix {
+              font-size: 0.85em !important;
             }
             .hero-stat-label {
               font-family: var(--font-telegrafico), 'Telegrafico', sans-serif;
-              font-size: clamp(0.44rem, 1.55vw, 0.54rem) !important;
-              letter-spacing: 0.04em;
+              font-size: clamp(0.5rem, 1.85vw, 0.66rem) !important;
+              letter-spacing: 0.06em;
               color: rgba(47, 52, 64, 0.65);
-              margin-top: 0.3rem;
+              margin-top: 0.35rem;
               white-space: normal !important;
               line-height: 1.25;
               text-align: center;
             }
-            .hero-logo-container {
-              z-index: 15;
+          }
+          @media (min-width: 560px) and (max-width: 900px) {
+            .hero-specialty-panel {
+              aspect-ratio: 1.32 / 1;
             }
           }
         `,
